@@ -6,6 +6,19 @@ From **1.0.0** onward the public API is considered stable and strict SemVer appl
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-05
+
+### Fixed
+
+- **`getAvailableFilters()` works with ffmpeg 8** (#83, closes #82). ffmpeg 8.0 removed the "Command support" flag column from `ffmpeg -filters` rows (`fftools/opt_common.c` `show_filters()` prints `" %c%c%c %-17s …"` in n7.1.1 and `" %c%c %-17s …"` in n8.0.1), and the parser required three flag columns, so the filter table came back empty. The flag prefix is now stripped by its own expression with the third flag optional, before the name / pads / description are matched. On ffmpeg 7 the parsed table is unchanged: the full `ffmpeg -filters` output of 7.1.1 (444 rows) parses identically with the old and new parsers.
+- **`which` is back on `^6.0.1`** (#85). The 2026-09-25 dependency update (#79) had raised it to `^7.0.0`, whose `engines.node` (`^22.22.2 || ^24.15.0 || >=26.0.0`) is narrower than this package's `>=22`: on Node 22.9–22.22.1 or 24.0–24.14, npm warns and yarn v1 refuses to install. That change was never published (`1.0.3` ships `^6.0.1`); this release keeps it that way. The resolver API used in `lib/utils.ts` is identical in which 6 and 7.
+
+### Internal
+
+- Routine dependency maintenance (#77, #79, #80, #81, #84): devDependencies refreshed (`@types/node`, `eslint`, `eslint-config-prettier`, `eslint-plugin-prettier`, `eslint-plugin-security`, `eslint-plugin-sonarjs`, `globals`, `prettier`, `tsx`, `typescript-eslint`), lockfile deduplicated, CI checkout hardened. TypeScript held at `^6.0.3`. Runtime dependencies are unchanged from `1.0.3` (`which ^6.0.1`).
+- jscpd and knip added as warn-only duplication / dead-code scanners (#78).
+- `parseFiltersOutput` is exported from `lib/capabilities.ts` and covered for both row formats by `test/capabilities-filters.test.ts` without an ffmpeg binary; it is not part of the package entry point.
+
 ## [1.0.3] - 2026-07-31
 
 ### Changed
