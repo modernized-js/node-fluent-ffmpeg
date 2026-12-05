@@ -37,7 +37,7 @@
     "node": ">=22"
   },
   "dependencies": {
-    "which": "^7.0.0"
+    "which": "^6.0.1"
   },
   "resolutions": {
     "lodash": "^4.18.1"
